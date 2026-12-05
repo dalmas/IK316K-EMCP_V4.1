@@ -4,6 +4,7 @@ This repository documents research into running Linux on the IK316-EMCP_V4.1 TV 
 
 ## Working guidelines
 
+- Use English for all project content, including documentation, blog posts, comments, and user-facing text.
 - Do not assume board specifications, component identities, boot behavior, or Linux compatibility. Verify claims against reliable sources or clearly label them as unverified.
 - Preserve the exact model and revision identifiers. Similar-looking TV boxes may use different hardware.
 - Document procedures in `docs/`, including prerequisites, commands, observed results, and recovery considerations. Separate tested steps from proposed experiments.
