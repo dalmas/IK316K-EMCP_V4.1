@@ -1,0 +1,18 @@
+# Agent instructions
+
+This repository documents research into running Linux on the IK316-EMCP_V4.1 TV box. Keep changes accurate, reproducible, and focused on that goal.
+
+## Working guidelines
+
+- Do not assume board specifications, component identities, boot behavior, or Linux compatibility. Verify claims against reliable sources or clearly label them as unverified.
+- Preserve the exact model and revision identifiers. Similar-looking TV boxes may use different hardware.
+- Document procedures in `docs/`, including prerequisites, commands, observed results, and recovery considerations. Separate tested steps from proposed experiments.
+- Cite external sources next to the claims they support. Prefer original vendor, kernel, or upstream project documentation.
+- Avoid presenting destructive or device-modifying steps as routine. Explain their risks and prerequisites, and do not imply that a procedure is safe for every unit.
+- Keep the README concise and update it when project status or documentation entry points change.
+- Do not claim that a GitHub Pages site or installation procedure exists until it has actually been configured or tested.
+
+## Changes and checks
+
+- Make small, directly relevant changes and preserve existing user work.
+- For documentation-only changes, check links and spelling where practical. Run project tests or build checks when code or site configuration is introduced.
