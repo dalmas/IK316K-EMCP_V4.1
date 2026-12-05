@@ -1,6 +1,6 @@
 # Agent instructions
 
-This repository documents research into running Linux on the IK316-EMCP_V4.1 TV box. Keep changes accurate, reproducible, and focused on that goal.
+This repository documents research into running Linux on the IK316Q-EMCP_V4.1 TV box. Keep changes accurate, reproducible, and focused on that goal.
 
 ## Working guidelines
 

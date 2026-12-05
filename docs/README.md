@@ -1,6 +1,6 @@
 # Project documentation
 
-This directory is the home for the research and installation record for the IK316-EMCP_V4.1 TV box.
+This directory is the home for the research and installation record for the IK316Q-EMCP_V4.1 TV box.
 
 ## Suggested documentation
 

@@ -1,6 +1,6 @@
-# Linux on the IK316-EMCP_V4.1 TV Box
+# Linux on the IK316Q-EMCP_V4.1 TV Box
 
-This project explores installing and running a Linux system on the IK316-EMCP_V4.1 TV box. It also documents the research and installation process so the work can be followed, checked, and shared through a GitHub-hosted blog.
+This project explores installing and running a Linux system on the IK316Q-EMCP_V4.1 TV box. It also documents the research and installation process so the work can be followed, checked, and shared through a GitHub-hosted blog.
 
 ## Project status
 
