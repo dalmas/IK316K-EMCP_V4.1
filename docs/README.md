@@ -4,13 +4,14 @@ This directory is the home for the research and installation record for the IK31
 
 ## Suggested documentation
 
-As the project progresses, add focused pages for:
+Start with [Initial hardware identification](hardware-identification.md), then add focused pages for:
 
-- **Hardware identification:** board revision, chips, interfaces, and how each identification was verified.
 - **Linux support research:** boot chain, kernel and distribution support, device-specific limitations, and source links.
 - **Installation log:** dated experiments with prerequisites, exact steps, observed results, and recovery notes.
 - **Known issues:** confirmed limitations, workarounds, and unresolved questions.
 
-No hardware specifications or tested installation procedure are established yet. Mark new findings as confirmed, tested, or unverified, and include the device revision and test conditions where relevant.
+Mark findings as confirmed, tested, or unverified, and include the device revision and test conditions where relevant. No Linux installation procedure has been tested yet.
+
+Save serial captures, command output, and other project logs in this repository under `docs/`, organized by topic and date. Redact secrets and unique device identifiers before including logs, and describe any sanitization.
 
 When a GitHub Pages blog is configured, link the published articles here or from the root README.

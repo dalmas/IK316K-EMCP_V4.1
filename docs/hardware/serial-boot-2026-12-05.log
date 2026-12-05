@@ -1,0 +1,320 @@
+# Serial boot and read-only checks — 2026-12-05
+# MAC-formatted addresses are redacted; line endings normalized.
+
+[108]periph0 has been enabled
+[112]set pll end
+[113]unknow PMU
+[115]unknow PMU
+[117]PMU: AXP1530�[119]dram return write ok
+[122]board init ok
+[124]DRAM BOOT DRIVE INFO: V0.651
+[127]the chip id is 0x5d00
+[130]chip id �[147]Actual DRAM SIZE =1024 M
+[150]DRAM SIZE =1024 MBytes, para1 = 30fa, para2 = 4000000, dram_tpr13 = 6061
+[163]DRAM simple test OK.
+[165]rtc standby flag is 0x0, super standby flag is 0x0
+[171]dram size =1024
+[174]card no is 2
+[175]sdcard 2 line count 8
+[178][mmc]: ��lF�K�+�\x03f+��[310]Loading boot-pkg Succeed(index=0).
+[314][mmc]: b mmc 2 bias 4
+[316]Entry_name        = u-boot
+[325]Entry_name        = monitor
+[329]Entry_name        = dtbo
+[332]Entry_name        = dtb
+[336]tunning data addr:0x4a0003e8
+[339]Jump to second Boot.
+NOTICE:  BL3-1: v1.0(debug):73157bb
+NOTICE:  BL3-1: Built : 16:49:57, 2021-10-29
+NOTICE:  BL3-1 commit: 8
+NOTICE:  cpuidle init version V1.0
+ERROR:   Error initializing runtime service tspd_fast
+NOTICE:  BL3-1: Preparing for EL3 exit to normal world
+NOTICE:  BL3-1: Next image address = 0x4a000000
+NOTICE:  BL3-1: Next image spsr = 0x1d3
+loc�tion Offs��������[00.515]__clk_enable: clk is null.
+[00.521]drv_disp_init finish
+[00.524]gic: sec monitor mode
+[00.548]flash init start
+[00.550]workmode = 0,storage type = 2
+[00.553]MMC:	 2
+[00.555][mmc]: mmc driver ver uboot2018:2021-07-19 14:09:00
+[00.561][mmc]: get sdc_type fail and use default host:tm4.
+[00.572][mmc]: SUNXI SDMMC Controller Version:0x40502
+[00.597][mmc]: Best spd md: 3-HS200/SDR104, freq: 4-150000000, Bus width: 8
+[00.603]sunxi flash init ok
+[00.607]Loading Environment from SUNXI_FLASH... OK
+[00.617]usb burn from boot
+delay time 0
+weak:otg_phy_config
+[00.631]usb prepare ok
+[01.434]overtime
+[01.438]do_burn_from_boot usb : no usb exist
+[01.442]boot_gui_init:start
+FAT: Misaligned buffer address (7be7b438)
+32 bytes read in 4 ms (7.8 KiB/s)
+tcon_de_attach:de=0,tcon=2[01.728]boot_gui_init:finish
+[01.731]bmp_name=bootlogo.bmp
+3686456 bytes read in 28 ms (125.6 MiB/s)
+[01.773][mmc]: delete mmc-hs400-1_8v from dtb
+[01.780]update dts
+** Unrecognized filesystem type **
+[01.792]load file(ULI/factory/rootwait init.txt) error.
+** Unrecognized filesystem type **
+[01.807]load file(ULI/factory/snum.txt) error.
+[01.811]name in map mac
+** Unrecognized filesystem type **
+[01.824]load file(ULI/factory/wifi_mac.txt) error.
+** Unrecognized filesystem type **
+[01.839]load file(ULI/factory/bt_mac.txt) error.
+** Unrecognized filesystem type **
+[01.854]load file(ULI/factory/selinux.txt) error.
+** Unrecognized filesystem type **
+[01.869]load file(ULI/factory/specialstr.txt) error.
+[01.882]update part info
+[01.912]update bootcmd
+[01.914]No ethernet found.
+Hit any key to stop autoboot:  0
+[02.126]Starting kernel ...
+
+[02.129][mmc]: mmc exit start
+[02.148][mmc]: mmc 2 exit ok
+[    0.000000] Booting Linux on physical CPU 0x0
+[    0.000000] Linux version 4.9.170 (akrc6@R750xs) (gcc version 5.3.1 20160412 (Linaro GCC 5.3-2016.05) ) #4 SMP PREEMPT Fri Sep 6 13:35:13 CST 2024
+[    0.000000] Boot CPU: AArch64 Processor [410fd034]
+[    0.000000] bootconsole [earlycon0] enabled
+[    0.027829] BOOTEVENT:        27.813665: ON
+[    0.252503] sunxi_i2c_probe()2209 - [i2c3] warning: failed to get regulator id
+[    0.253596] sunxi_i2c_probe()2209 - [i2c5] warning: failed to get regulator id
+[    0.254930] axp2101-regulator axp2101-regulator.0: Setting DCDC frequency for unsupported AXP variant
+[    0.255015] axp2101-regulator axp2101-regulator.0: Error setting dcdc frequency: -22
+[    0.289715] [ac200] get ave_regulator_name failed!
+[    0.290238] [ac200] pwm enable
+[    0.377570] gpio_pin_4(229) gpio_request fail
+[  [    0.384006] uart uart1: get regulator failed
+[    0.417162] [NAND][NE] Not found valid nand node on dts
+[    0.425671] sunxi-wlan soc@03000000:wlan: get gpio chip_en failed
+[    0.432613] sunxi-wlan soc@03000000:wlan: get gpio power_en failed
+[    0.563730] hci: request ohci1-controller gpio:232
+[    0.755213] axp2101_pek: axp2101-pek can not register without irq
+[    0.765663] sunxi_ir_startup: get ir protocol failed
+[    0.773960] VE: get debugfs_mpp_root is NULL, please check mpp
+[    0.773960]
+[    0.782224] VE: sunxi ve debug register driver failed!
+[    0.782224]
+[    0.799805] mmc:failed to get gpios
+[    0.876295] mmc:failed to get gpios
+[    0.912406] FD655: ==fd655_driver_probe====================
+[    0.918765] FD655: : (null)
+[    0.921974] FD655: : (null)
+[    0.925137] sunxi-mmc sdc1: smc 2 p1 err, cmd 52, RTO !!
+[    0.931148] sunxi-mmc sdc1: smc 2 p1 err, cmd 52, RTO !!
+[    0.940729] FD655: register_fd655_driver: Successed to add fd655  module
+[    0.948400] sunxi-mmc sdc1: smc 2 p1 err, cmd 5, RTO !!
+[    0.954330] sunxi-mmc sdc1: smc 2 p1 err, cmd 5, RTO !!
+[    0.960233] sunxi-mmc sdc1: smc 2 p1 err, cmd 5, RTO !!
+[    0.966140] sunxi-mmc sdc1: smc 2 p1 err, cmd 5, RTO !!
+[    0.985251] failed get gpio-spdif gpio from dts,spdif_gpio:-2
+[    0.994901] [audio-codec]dachpf_cfg configurations missing or invalid.
+[    1.002279] lineout_vol:26, linein_gain:3, fmin_gain:3, digital_vol:0, adcdrc_cfg:0, adchpf_cfg:0, dacdrc_cfg:0, dachpf_cfg:0, ramp_func_used:1, pa_msleep_time:160, pa_ctl_level:0, gpio-spk:0
+[    1.026175] sndhdmi sndhdmi: ASoC: CPU DAI (null) not registered
+[    1.032974] sndhdmi sndhdmi: snd_soc_register_card() failed: -517
+[    1.046347] sunxi-ahub-cpudai 5097000.cpudai3-controller: ahub cpudai id invalid
+[    1.080698] ERROR: pinctrl_get for HDMI2.0 DDC fail
+[    1.092010] tv_probe()1435 - of_property_read_string tv_power failed!
+[    1.185603] cpu cpu1: opp_list_debug_create_link: Failed to create link
+[    1.193143] cpu cpu1: _add_opp_dev: Failed to register opp debugfs (-12)
+[    1.200749] cpu cpu2: opp_list_debug_create_link: Failed to create link
+[    1.208215] cpu cpu2: _add_opp_dev: Failed to register opp debugfs (-12)
+[    1.215804] cpu cpu3: opp_list_debug_create_link: Failed to create link
+[    1.223256] cpu cpu3: _add_opp_dev: Failed to register opp debugfs (-12)
+[    1.725433] selinux: avc:  denied  { set } for  scontext=u:r:vendor_init:s0 tcontext=u:object_r:default_prop:s0 tclass=property_service permissive=1
+[    1.725433]
+[    1.743390] selinux: avc:  denied  { set } for  scontext=u:r:vendor_init:s0 tcontext=u:object_r:dalvik_prop:s0 tclass=property_service permissive=1
+[    1.743390]
+[    2.632038] FAT-fs (mmcblk0p15): bogus number of reserved sectors
+console:/ $ [    3.696060] apexd: Failed to walk /product/apex : Can't open /product/apex for reading : No such file or directory
+
+
+console:/ $ ls[   19.659151] sunxi-mmc sdc1: smc 2 p1 err, cmd 52, RTO !!
+[   19.715702] sunxi-mmc sdc1: smc 2 p1 err, cmd 52, RTO !!
+[   19.726384] sunxi-mmc sdc1: smc 2 p1 err, cmd 8, RTO !!
+[   19.843766] SSV6XXX_SDIO mmc2:0001:1: vendor = 0x3030 device = 0x3030
+[   19.874649] SSV6XXX_SDIO mmc2:0001:1: dataIOPort 0x10000 regIOPort 0x10020
+[   19.882974] sunxi-mmc sdc1: smc 2 p1 err, cmd 52, RE RCE !!
+[   19.921200] SSV6XXX_SDIO mmc2:0001:1: dataIOPort 0x10000 regIOPort 0x10020
+[   19.941201] SSV6XXX HCI TX Task started.
+[   20.006111] Enable HCI TX aggregation
+[   20.909852] SSV WLAN driver SSV6006C: Set new macaddr
+[   20.922260] SSV WLAN driver SSV6006C: VIF [REDACTED MAC] of type 2 is added.
+[   24.084944] SSV WLAN driver SSV6006C: Set new macaddr
+[   24.155901] SSV WLAN driver SSV6006C: VIF [REDACTED MAC] of type 2 is added.
+[   26.943752] apexd: Can't open /product/apex for reading : No such file or directory
+[   31.638483] SSV WLAN driver SSV6006C: Set key VIF 0 VIF type 2 STA 0 algorithm = 4, key->keyidx = 0, cmd = 0
+[   31.651311] SET KEY 0
+[   31.659568] SSV WLAN driver SSV6006C: Set key VIF 0 VIF type 2 STA -1 algorithm = 4, key->keyidx = 2, cmd = 0
+[   31.679207] SET KEY 0
+[   31.841152] AMPDU_TX_START [REDACTED MAC] 0.
+[   31.856146] AMPDU_TX_OPERATIONAL [REDACTED MAC] 0.
+[   32.063732] IEEE80211_AMPDU_RX_START [REDACTED MAC] 0.
+[   46.922238] binder_alloc: 4249: binder_alloc_buf, no vma
+
+
+Reserve0   debug_ramdisk               init.usb.rc      sbin
+acct       default.prop                init.zygote32.rc sdcard
+apex       dev                         lost+found       storage
+bin        etc                         metadata         sys
+bugreports file_contexts.bin           mnt              system
+cache      init                        odm              ueventd.rc
+charger    init.environ.rc             oem              vendor
+config     init.rc                     proc
+d          init.recovery.sun50iw9p1.rc product
+data       init.usb.configfs.rc        product_services
+console:/ $ uname -a
+
+Linux localhost 4.9.170 #4 SMP PREEMPT Fri Sep 6 13:35:13 CST 2024 armv8l
+console:/ $
+
+127|console:/ $
+
+127|console:/ $ X\x07dware
+
+/system/bin/sh: Xdware: inaccessible or not found
+op ro.product.board
+getprop ro.product.device
+getprop ro.product.model
+cat /proc/cpuinfo
+cat /proc/meminfo
+cat /proc/cmdline
+tr '\000' '\n' < /proc/device-tree/model
+tr '\000' '\n' < /proc/device-tree/compatible
+ls -l /dev/block/by-name
+127|console:/ $ getprop ro.product.board
+
+exdroid
+console:/ $ getprop ro.product.device
+
+titan-p1
+console:/ $ getprop ro.product.model
+
+TV BOX
+console:/ $ cat /proc/cpuinfo
+
+processor	: 0
+model name	: ARMv8 Processor rev 4 (v8l)
+BogoMIPS	: 48.00
+Features	: half thumb fastmult vfp edsp neon vfpv3 tls vfpv4 idiva idivt lpae aes pmull sha1 sha2 crc32
+CPU implementer	: 0x41
+CPU architecture: 8
+CPU variant	: 0x0
+CPU part	: 0xd03
+CPU revision	: 4
+
+processor	: 1
+model name	: ARMv8 Processor rev 4 (v8l)
+BogoMIPS	: 48.00
+Features	: half thumb fastmult vfp edsp neon vfpv3 tls vfpv4 idiva idivt lpae aes pmull sha1 sha2 crc32
+CPU implementer	: 0x41
+CPU architecture: 8
+CPU variant	: 0x0
+CPU part	: 0xd03
+CPU revision	: 4
+
+processor	: 2
+model name	: ARMv8 Processor rev 4 (v8l)
+BogoMIPS	: 48.00
+Features	: half thumb fastmult vfp edsp neon vfpv3 tls vfpv4 idiva idivt lpae aes pmull sha1 sha2 crc32
+CPU implementer	: 0x41
+CPU architecture: 8
+CPU variant	: 0x0
+CPU part	: 0xd03
+CPU revision	: 4
+
+processor	: 3
+model name	: ARMv8 Processor rev 4 (v8l)
+BogoMIPS	: 48.00
+Features	: half thumb fastmult vfp edsp neon vfpv3 tls vfpv4 idiva idivt lpae aes pmull sha1 sha2 crc32
+CPU implementer	: 0x41
+CPU architecture: 8
+CPU variant	: 0x0
+CPU part	: 0xd03
+CPU revision	: 4
+
+console:/ $ cat /proc/meminfo
+
+MemTotal:       536870912 kB
+MemFree:           66480 kB
+MemAvailable:     514896 kB
+Buffers:            1708 kB
+Cached:           474728 kB
+SwapCached:           72 kB
+Active:           514024 kB
+Inactive:         220556 kB
+Active(anon):     201656 kB
+Inactive(anon):    60732 kB
+Active(file):     312368 kB
+Inactive(file):   159824 kB
+Unevictable:        2664 kB
+Mlocked:            2664 kB
+SwapTotal:        745112 kB
+SwapFree:         742472 kB
+Dirty:                16 kB
+Writeback:             0 kB
+AnonPages:        260768 kB
+Mapped:           323620 kB
+Shmem:              2152 kB
+Slab:              57324 kB
+SReclaimable:      15340 kB
+SUnreclaim:        41984 kB
+KernelStack:       12784 kB
+PageTables:        15040 kB
+NFS_Unstable:          0 kB
+Bounce:                0 kB
+WritebackTmp:          0 kB
+CommitLimit:     1241856 kB
+Committed_AS:    9627696 kB
+VmallocTotal:   263061440 kB
+VmallocUsed:           0 kB
+VmallocChunk:          0 kB
+CmaTotal:          65536 kB
+CmaFree:           21600 kB
+console:/ $ cat /proc/cmdline
+
+cat: /proc/cmdline: Permission denied
+1|console:/ $ tr '\000' '\n' < /proc/device-tree/model
+
+sun50iw9
+console:/ $ tr '\000' '\n' < /proc/device-tree/compatible
+
+allwinner,h616
+arm,sun50iw9p1
+console:/ $ ls -l /dev/block/by-name
+
+total 0
+lrwxrwxrwx 1 root root 21 1969-12-31 21:00 Reserve0 -> /dev/block/mmcblk0p16
+lrwxrwxrwx 1 root root 21 1969-12-31 21:00 UDISK -> /dev/block/mmcblk0p17
+lrwxrwxrwx 1 root root 20 1969-12-31 21:00 boot -> /dev/block/mmcblk0p3
+lrwxrwxrwx 1 root root 20 1969-12-31 21:00 bootloader -> /dev/block/mmcblk0p1
+lrwxrwxrwx 1 root root 20 1969-12-31 21:00 cache -> /dev/block/mmcblk0p7
+lrwxrwxrwx 1 root root 21 1969-12-31 21:00 empty -> /dev/block/mmcblk0p14
+lrwxrwxrwx 1 root root 20 1969-12-31 21:00 env -> /dev/block/mmcblk0p2
+lrwxrwxrwx 1 root root 21 1969-12-31 21:00 frp -> /dev/block/mmcblk0p13
+lrwxrwxrwx 1 root root 21 1969-12-31 21:00 media_data -> /dev/block/mmcblk0p15
+lrwxrwxrwx 1 root root 21 1969-12-31 21:00 metadata -> /dev/block/mmcblk0p11
+lrwxrwxrwx 1 root root 20 1969-12-31 21:00 misc -> /dev/block/mmcblk0p5
+lrwxrwxrwx 1 root root 18 1969-12-31 21:00 mmcblk0 -> /dev/block/mmcblk0
+lrwxrwxrwx 1 root root 23 1969-12-31 21:00 mmcblk0boot0 -> /dev/block/mmcblk0boot0
+lrwxrwxrwx 1 root root 23 1969-12-31 21:00 mmcblk0boot1 -> /dev/block/mmcblk0boot1
+lrwxrwxrwx 1 root root 22 1969-12-31 21:00 mmcblk0rpmb -> /dev/block/mmcblk0rpmb
+lrwxrwxrwx 1 root root 21 1969-12-31 21:00 private -> /dev/block/mmcblk0p12
+lrwxrwxrwx 1 root root 20 1969-12-31 21:00 recovery -> /dev/block/mmcblk0p6
+lrwxrwxrwx 1 root root 20 1969-12-31 21:00 super -> /dev/block/mmcblk0p4
+lrwxrwxrwx 1 root root 20 1969-12-31 21:00 vbmeta -> /dev/block/mmcblk0p8
+lrwxrwxrwx 1 root root 20 1969-12-31 21:00 vbmeta_system -> /dev/block/mmcblk0p9
+lrwxrwxrwx 1 root root 21 1969-12-31 21:00 vbmeta_vendor -> /dev/block/mmcblk0p10
+console:/ $ wɅ\x07\x08 \x08\x08 \x08
+
+console:/ $ cat /sys/block/mmcblk0/size
+
+15269888
+console:/ $
