@@ -6,6 +6,7 @@ This directory is the home for the research and installation record for the IK31
 
 Start with [Initial hardware identification](hardware-identification.md), then add focused pages for:
 
+- **[Kernel bring-up plan](kernel-bringup-plan.md):** phased recovery, boot-chain, build, and hardware-test gates.
 - **Linux support research:** boot chain, kernel and distribution support, device-specific limitations, and source links.
 - **Installation log:** dated experiments with prerequisites, exact steps, observed results, and recovery notes.
 - **Known issues:** confirmed limitations, workarounds, and unresolved questions.
