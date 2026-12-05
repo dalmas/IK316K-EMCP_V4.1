@@ -16,9 +16,40 @@ Initial identification is based on a serial boot capture from the IK316Q-EMCP_V4
 | Kernel | The factory system boots Linux 4.9.170, built on 2024-09-06. | Linux version line in the kernel log. |
 | Firmware identifiers | Android properties report board `exdroid`, device `titan-p1`, and model `TV BOX`. These are firmware labels, not a confirmed physical board revision. | `ro.product.board`, `ro.product.device`, and `ro.product.model`. |
 | Running system | The serial console reaches an Android-style shell. `uname` reports `armv8l`. | `console:/ $` prompt, Android-style system directories, and `Linux localhost ... armv8l`. |
-| Storage | The eMMC user area is 15,269,888 512-byte sectors: 7,818,182,656 bytes (about 7.82 GB or 7.28 GiB). | `cat /sys/block/mmcblk0/size` returned `15269888`; `/dev/block/by-name` also links to `mmcblk0boot0`, `mmcblk0boot1`, and `mmcblk0rpmb`. |
+| Storage | The eMMC user area is 15,269,888 512-byte sectors: 7,818,182,656 bytes (about 7.82 GB or 7.28 GiB). The 17 named user-area partitions and their sizes are inventoried below. | `cat /sys/block/mmcblk0/size` returned `15269888`; `/dev/block/by-name` also links to `mmcblk0boot0`, `mmcblk0boot1`, and `mmcblk0rpmb`. |
 | Wi-Fi | The kernel binds an SSV6006C-family driver to an SDIO device. A board close-up appears to show `SV6256P`, a likely variant in the SSV6256 family. | `SSV6XXX_SDIO` and `SSV WLAN driver SSV6006C` messages; [Wi-Fi IC close-up](hardware/20261205_142526.jpg). A community driver source associates SSV6256 with the SSV6x5x/6006C family; this is consistent with, but does not prove, the identification or driver compatibility. |
 | Power management | A close-up IC marking appears to read `AXP313A`. Linux developer discussion says AXP1530 is a name used by a vendor BSP for what is believed to be the same chip; treat this as a likely alias, not independent confirmation. | [Power-management IC close-up](hardware/20261205_142523.jpg); [AXP313A/AXP1530 discussion](https://lkml.iu.edu/hypermail/linux/kernel/2301.2/07528.html). |
+
+## Read-only eMMC partition inventory
+
+The following sizes come from `/sys/class/block/mmcblk0p*/size`, in 512-byte
+sectors. Partition names are mapped from `/dev/block/by-name`.
+
+| Partition | Alias | 512-byte sectors | Approx. size |
+| --- | --- | ---: | ---: |
+| `mmcblk0p1` | `bootloader` | 65,536 | 32 MiB |
+| `mmcblk0p2` | `env` | 32,768 | 16 MiB |
+| `mmcblk0p3` | `boot` | 65,536 | 32 MiB |
+| `mmcblk0p4` | `super` | 4,194,304 | 2,048 MiB |
+| `mmcblk0p5` | `misc` | 32,768 | 16 MiB |
+| `mmcblk0p6` | `recovery` | 65,536 | 32 MiB |
+| `mmcblk0p7` | `cache` | 1,822,720 | 890 MiB |
+| `mmcblk0p8` | `vbmeta` | 32,768 | 16 MiB |
+| `mmcblk0p9` | `vbmeta_system` | 32,768 | 16 MiB |
+| `mmcblk0p10` | `vbmeta_vendor` | 32,768 | 16 MiB |
+| `mmcblk0p11` | `metadata` | 32,768 | 16 MiB |
+| `mmcblk0p12` | `private` | 32,768 | 16 MiB |
+| `mmcblk0p13` | `frp` | 1,024 | 0.5 MiB |
+| `mmcblk0p14` | `empty` | 31,744 | 15.5 MiB |
+| `mmcblk0p15` | `media_data` | 32,768 | 16 MiB |
+| `mmcblk0p16` | `Reserve0` | 32,768 | 16 MiB |
+| `mmcblk0p17` | `UDISK` | 8,654,815 | 4,225.98 MiB |
+
+`/proc/partitions` reports sizes in 1-KiB blocks, while the sysfs values above
+are 512-byte sectors. The listed partition sizes sum to 15,196,127 sectors,
+73,761 sectors less than the whole user area. Partition offsets have not been
+collected, so the difference has not been characterized. This is an inventory
+only; no partition contents were read or backed up.
 
 ## Unresolved or conflicting evidence
 

@@ -1,6 +1,7 @@
 # Linux kernel bring-up plan
 
-**Status:** Proposed; no Linux kernel has been built or tested on this board.  
+**Status:** Phase 1 in progress; no Linux kernel has been built or tested on this
+board.
 **Target:** IK316Q-EMCP_V4.1.
 
 ## Goal
@@ -39,6 +40,17 @@ sanitized logs, photos, and external references.
 - Save backups and their checksums under `docs/`; verify the backup files can be
   read and match their recorded sizes and hashes.
 - Do not write to internal eMMC as part of this phase.
+
+**Progress:** A read-only inventory now records the eMMC user-area capacity,
+partition aliases, and all 17 named partition sizes. Verified backups,
+checksums, and a recovery procedure are still missing. The Android shell is
+unprivileged (UID 2000). The initial by-name listing showed symlinks; direct
+checks show the checked eMMC block nodes are mode `0600 root:root`, so this
+shell cannot read them. `/data` and
+`/Reserve0` are on internal eMMC, while `/mnt` is temporary `tmpfs`; no
+independent backup destination was shown. A host ADB network transport is
+present but unauthorized, so it has not provided shell access or file transfer.
+No eMMC writes or backup attempts have been made.
 
 **Complete when:** backups, checksums, and a credible recovery procedure are
 documented. If these cannot be established, stop before boot or storage changes.
