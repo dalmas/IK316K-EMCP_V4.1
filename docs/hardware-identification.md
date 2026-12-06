@@ -85,8 +85,49 @@ include partition contents or RPMB.
   data/cache, entering fastboot or rescue, and rebooting or powering off. The
   highlighted item was not activated; no update, wipe, or flash was performed.
   This confirms an entry path to the recovery menu, not a working stock restore
-  procedure; a matching update package and restore steps are still unknown.
+  procedure. A candidate firmware archive is now available below, but its
+  compatibility with recovery and a restore procedure remain unverified.
 - Several peripheral and GPIO initialization warnings appear. They may reflect firmware/device-tree mismatches and do not by themselves prove that the corresponding hardware is absent or defective.
+
+## Candidate stock firmware archive
+
+The user provided a local copy at
+`docs/hardware/roms/IK316Q-EMCP-V4.1-CPU-IK316-H-TRB.7z` and identified the
+[EletrônicaBR firmware listing](https://eletronicabr.com/files/file/49473-firmware-ik316q-emcp-v41-rev-41/)
+as its source. The firmware binary is kept local and is not included in this
+repository.
+The archive is 466,690,047 bytes, and its SHA-256 is
+`151853fbaea23ec573639da3950842d944c55e94354b6ed2871c37996aaa1dc8`.
+`7z t` passed for all three archive members. The embedded
+`IK316Q-EMCP-V4.1-CPU-IK316-H-TRB.img` is 1,310,041,088 bytes and has an
+Allwinner `IMAGEWTY` header; the archive also contains a board image and a short
+README.
+
+The README claims the firmware is specific to board `IK316Q-EMCP-V4.1`, CPU
+`IK316-H`, and Wi-Fi `SV6256P`, matching the observed board marking, SoC
+top-mark, and apparent Wi-Fi marking. The image's device tree identifies
+`allwinner,h616` / `arm,sun50iw9p1`, consistent with the live system, and
+contains an `x-powers,axp1530` compatible. However, the internal `sys_config`
+labels the machine `evb`; no exact board identifier or SV6256 string was found
+in the inspected image metadata. These findings make the archive a plausible
+board-targeted candidate, not a verified restore image.
+
+Its embedded GPT header and entry-array CRCs validate, but the layout does not
+match this box: candidate partition starts are 40,960 sectors (20 MiB) earlier
+than the live GPT, and candidate `UDISK` is only 16 sectors versus 8,654,815
+sectors on the box. The candidate's `Reserve0` entry also starts one sector
+after its GPT header's declared last usable LBA. Do not write this as a raw
+whole-disk image. The `IMAGEWTY` container is not a standard Android recovery
+OTA ZIP, so compatibility with recovery's ADB/SD update options is unverified.
+
+The listing currently describes a different download,
+`IK316Q-EMCP-V4.1-CPU-IK316-H-ATV_MagnumSom.zip` (580.47 MB), rather than the
+local `.7z`; the relationship between that listing and this exact archive has
+not been independently confirmed. The page also gives a USB-flashing instruction
+to disconnect the cable before completion. That instruction is untested and
+must not be treated as a verified procedure; interrupting a firmware write can
+leave the device unbootable. No image has been flashed, and no restore
+procedure has been established.
 
 ## External references
 

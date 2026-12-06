@@ -64,14 +64,19 @@ command on serial and restarted the Boot0/U-Boot chain. The user confirmed the
 recovery menu appeared ([photo](hardware/20261206_152541.jpg)); it offers
 update-from-ADB and update-from-SD options, among others, with `Reboot system
 now` highlighted in the photo. The highlighted item was not activated. This
-confirms a way to enter the recovery menu, but not a stock restore procedure:
-no matching update package has been obtained or tested.
+confirms a way to enter the recovery menu, but not a stock restore procedure.
+A candidate Allwinner firmware archive is described in the
+[hardware notes](hardware-identification.md#candidate-stock-firmware-archive).
+Its README claims the exact board/CPU/Wi-Fi combination, but its internal
+partition layout differs from the live GPT, its download-page/package identity
+is unresolved, and no safe flashing procedure has been verified. It is not a
+standard recovery OTA package.
 
 ADB was returned to non-root mode after the backup. No eMMC writes were
 performed. A credible stock restore procedure remains unverified, so Phase 1
-is still in progress. The next recovery work is to locate and verify the
-correct stock update package and establish a safe restore procedure without
-starting an update or wipe.
+is still in progress. The next recovery work is to confirm the archive's
+provenance and intended flashing method and establish a safe restore procedure
+without starting an update or wipe.
 
 **Complete when:** backups, checksums, and a credible recovery procedure are
 documented. If these cannot be established, stop before boot or storage changes.

@@ -606,3 +606,23 @@ uid=0(root) gid=0(root) groups=0(root) context=u:r:toolbox:s0
 # includes titan_p1/titan-p1, OP1A.191105.004, and userdebug/test-keys; this is
 # not a complete build fingerprint. The highlight was not activated. No update,
 # wipe, or flash action is evidenced by the photo.
+
+# Candidate stock firmware archive review — 2026-12-06
+# The user-provided docs/hardware/roms/IK316Q-EMCP-V4.1-CPU-IK316-H-TRB.7z
+# passed `7z t`. SHA-256:
+# 151853fbaea23ec573639da3950842d944c55e94354b6ed2871c37996aaa1dc8.
+# It contains a 1,310,041,088-byte IMAGEWTY image, a PNG, and a short README.
+# The README claims IK316Q-EMCP-V4.1 / IK316-H / SV6256P; the image DTB strings
+# include allwinner,h616, arm,sun50iw9p1, and x-powers,axp1530, while
+# sys_config labels machine="evb". No exact board ID or SV6256 string was found
+# in the inspected image metadata.
+# Embedded GPT CRCs validate, but candidate partition starts are 40960 sectors
+# earlier than the live GPT and candidate UDISK is only 16 sectors (live p17 is
+# 8654815 sectors). Reserve0 starts one sector past the declared last usable
+# LBA. This is not a direct raw-disk match.
+# User-provided source page:
+# https://eletronicabr.com/files/file/49473-firmware-ik316q-emcp-v41-rev-41/
+# As fetched, the page lists a different 580.47 MB ZIP, not the local .7z, and
+# gives an unverified USB procedure involving disconnecting before completion.
+# The exact source-to-archive relationship and any safe flashing method remain
+# unverified. No image was flashed and no eMMC was written.

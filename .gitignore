@@ -1,3 +1,5 @@
 # Keep the unredacted underside photo local; publish its redacted copy instead.
 docs/hardware/20261205_140602.jpg
 /docs/hardware/backups/
+# Keep third-party firmware binaries local; record their sources and hashes in docs.
+/docs/hardware/roms/
