@@ -46,15 +46,32 @@ partition aliases, and all 17 named partition sizes. Root ADB was used for a
 read-only backup of `mmcblk0p1` through `mmcblk0p16` and `mmcblk0boot0`/`boot1`.
 The 18 images total 3,357,540,352 bytes; every image's size and device-side
 SHA-256 matched, and `sha256sum -c` passed. `mmcblk0p17` (`UDISK`, mounted as
-`/data`), RPMB, and the whole-disk GPT were excluded. The images and manifests
-remain local under the Git-ignored `docs/hardware/backups/` directory. The
-reproducible steps and utility are documented in the
+`/data`) and RPMB were excluded; the whole user area was not saved as one
+image. GPT metadata was separately captured; both headers and entry arrays pass
+CRC checks, and the primary and secondary entry arrays match. All images and
+metadata remain local under the Git-ignored `docs/hardware/backups/` directory.
+The reproducible steps and utility are documented in the
 [stock eMMC backup process](emmc-backup-process.md) and
 [backup script](../scripts/backup_emmc.py).
 
+Read-only sysfs checks now provide the start sector for each of the 17 user-area
+partitions. They are contiguous, with 73,728 sectors before the first partition
+and 33 sectors after the last. The primary and secondary GPT metadata are
+captured under `docs/hardware/backups/gpt/`, with GUID values omitted from
+published logs. Android reports normal boot mode, and its fstab maps a recovery
+partition. An authorized `adb reboot recovery` emitted the expected reboot
+command on serial and restarted the Boot0/U-Boot chain. The user confirmed the
+recovery menu appeared ([photo](hardware/20261206_152541.jpg)); it offers
+update-from-ADB and update-from-SD options, among others, with `Reboot system
+now` highlighted in the photo. The highlighted item was not activated. This
+confirms a way to enter the recovery menu, but not a stock restore procedure:
+no matching update package has been obtained or tested.
+
 ADB was returned to non-root mode after the backup. No eMMC writes were
-performed. A credible stock restore procedure and complete partition-table
-backup remain unverified, so Phase 1 is still in progress.
+performed. A credible stock restore procedure remains unverified, so Phase 1
+is still in progress. The next recovery work is to locate and verify the
+correct stock update package and establish a safe restore procedure without
+starting an update or wipe.
 
 **Complete when:** backups, checksums, and a credible recovery procedure are
 documented. If these cannot be established, stop before boot or storage changes.

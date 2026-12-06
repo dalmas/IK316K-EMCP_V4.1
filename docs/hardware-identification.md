@@ -15,6 +15,7 @@ Initial identification is based on a serial boot capture from the IK316Q-EMCP_V4
 | Boot chain | The vendor boot process loads `u-boot`, `monitor`, `dtbo`, and `dtb`, then continues into a second-stage bootloader and the kernel. | Boot-package entries and `Jump to second Boot`; later output identifies BL3-1. |
 | Kernel | The factory system boots Linux 4.9.170, built on 2024-09-06. | Linux version line in the kernel log. |
 | Firmware identifiers | Android properties report board `exdroid`, device `titan-p1`, and model `TV BOX`. These are firmware labels, not a confirmed physical board revision. | `ro.product.board`, `ro.product.device`, and `ro.product.model`. |
+| Recovery UI | A user-provided photo shows the Android recovery menu, with `Reboot system now` highlighted. The partially visible header includes `titan_p1/titan-p1`, `OP1A.191105.004`, and `userdebug/test-keys`; it is not a complete build fingerprint. | [Recovery screen photo](hardware/20261206_152541.jpg). |
 | Running system | The serial console reaches an Android-style shell. `uname` reports `armv8l`. | `console:/ $` prompt, Android-style system directories, and `Linux localhost ... armv8l`. |
 | Storage | The eMMC user area is 15,269,888 512-byte sectors: 7,818,182,656 bytes (about 7.82 GB or 7.28 GiB). The 17 named user-area partitions and their sizes are inventoried below. | `cat /sys/block/mmcblk0/size` returned `15269888`; `/dev/block/by-name` also links to `mmcblk0boot0`, `mmcblk0boot1`, and `mmcblk0rpmb`. |
 | Wi-Fi | The kernel binds an SSV6006C-family driver to an SDIO device. A board close-up appears to show `SV6256P`, a likely variant in the SSV6256 family. | `SSV6XXX_SDIO` and `SSV WLAN driver SSV6006C` messages; [Wi-Fi IC close-up](hardware/20261205_142526.jpg). A community driver source associates SSV6256 with the SSV6x5x/6006C family; this is consistent with, but does not prove, the identification or driver compatibility. |
@@ -25,31 +26,40 @@ Initial identification is based on a serial boot capture from the IK316Q-EMCP_V4
 The following sizes come from `/sys/class/block/mmcblk0p*/size`, in 512-byte
 sectors. Partition names are mapped from `/dev/block/by-name`.
 
-| Partition | Alias | 512-byte sectors | Approx. size |
-| --- | --- | ---: | ---: |
-| `mmcblk0p1` | `bootloader` | 65,536 | 32 MiB |
-| `mmcblk0p2` | `env` | 32,768 | 16 MiB |
-| `mmcblk0p3` | `boot` | 65,536 | 32 MiB |
-| `mmcblk0p4` | `super` | 4,194,304 | 2,048 MiB |
-| `mmcblk0p5` | `misc` | 32,768 | 16 MiB |
-| `mmcblk0p6` | `recovery` | 65,536 | 32 MiB |
-| `mmcblk0p7` | `cache` | 1,822,720 | 890 MiB |
-| `mmcblk0p8` | `vbmeta` | 32,768 | 16 MiB |
-| `mmcblk0p9` | `vbmeta_system` | 32,768 | 16 MiB |
-| `mmcblk0p10` | `vbmeta_vendor` | 32,768 | 16 MiB |
-| `mmcblk0p11` | `metadata` | 32,768 | 16 MiB |
-| `mmcblk0p12` | `private` | 32,768 | 16 MiB |
-| `mmcblk0p13` | `frp` | 1,024 | 0.5 MiB |
-| `mmcblk0p14` | `empty` | 31,744 | 15.5 MiB |
-| `mmcblk0p15` | `media_data` | 32,768 | 16 MiB |
-| `mmcblk0p16` | `Reserve0` | 32,768 | 16 MiB |
-| `mmcblk0p17` | `UDISK` | 8,654,815 | 4,225.98 MiB |
+| Partition | Alias | Start sector | 512-byte sectors | Approx. size |
+| --- | --- | ---: | ---: | ---: |
+| `mmcblk0p1` | `bootloader` | 73,728 | 65,536 | 32 MiB |
+| `mmcblk0p2` | `env` | 139,264 | 32,768 | 16 MiB |
+| `mmcblk0p3` | `boot` | 172,032 | 65,536 | 32 MiB |
+| `mmcblk0p4` | `super` | 237,568 | 4,194,304 | 2,048 MiB |
+| `mmcblk0p5` | `misc` | 4,431,872 | 32,768 | 16 MiB |
+| `mmcblk0p6` | `recovery` | 4,464,640 | 65,536 | 32 MiB |
+| `mmcblk0p7` | `cache` | 4,530,176 | 1,822,720 | 890 MiB |
+| `mmcblk0p8` | `vbmeta` | 6,352,896 | 32,768 | 16 MiB |
+| `mmcblk0p9` | `vbmeta_system` | 6,385,664 | 32,768 | 16 MiB |
+| `mmcblk0p10` | `vbmeta_vendor` | 6,418,432 | 32,768 | 16 MiB |
+| `mmcblk0p11` | `metadata` | 6,451,200 | 32,768 | 16 MiB |
+| `mmcblk0p12` | `private` | 6,483,968 | 32,768 | 16 MiB |
+| `mmcblk0p13` | `frp` | 6,516,736 | 1,024 | 0.5 MiB |
+| `mmcblk0p14` | `empty` | 6,517,760 | 31,744 | 15.5 MiB |
+| `mmcblk0p15` | `media_data` | 6,549,504 | 32,768 | 16 MiB |
+| `mmcblk0p16` | `Reserve0` | 6,582,272 | 32,768 | 16 MiB |
+| `mmcblk0p17` | `UDISK` | 6,615,040 | 8,654,815 | 4,225.98 MiB |
 
 `/proc/partitions` reports sizes in 1-KiB blocks, while the sysfs values above
-are 512-byte sectors. The listed partition sizes sum to 15,196,127 sectors,
-73,761 sectors less than the whole user area. Partition offsets have not been
-collected, so the difference has not been characterized. This is an inventory
-only; no partition contents were read or backed up.
+are 512-byte sectors; the start sectors above were read from each partition's
+sysfs `start` attribute. The partitions are contiguous from `mmcblk0p1`
+through `mmcblk0p17`. They leave 73,728 sectors before `mmcblk0p1` and 33
+sectors after `mmcblk0p17` within the 15,269,888-sector user area. The raw
+GPT metadata has since been captured separately: primary sectors 0-6
+(protective MBR, primary header, and primary entry array), the secondary entry
+array at sectors 15,269,855-15,269,859, and the secondary header at sector
+15,269,887. Both GPT header CRCs and entry-array CRCs validate, and the primary
+and secondary arrays match. The GPT describes 17 entries of 128 bytes and
+usable LBAs 73,728-15,269,854. The captures and their hashes remain local in
+the Git-ignored `docs/hardware/backups/gpt/` directory; unique disk and
+partition GUID values are not reproduced here. This metadata backup does not
+include partition contents or RPMB.
 
 ## Unresolved or conflicting evidence
 
@@ -60,6 +70,22 @@ only; no partition contents were read or backed up.
 - The `SV6256P` marking and SSV6006C-family driver output appear consistent with community driver material, but the exact chip variant, firmware requirements, radio characteristics, and compatibility with an upstream kernel still need confirmation.
 - U-Boot reports `No ethernet found`; this is not enough to conclude that the board has no Ethernet hardware.
 - Reading `/proc/cmdline` was denied to the Android shell used for this capture.
+- The Android fstab at `/vendor/etc/fstab.sun50iw9p1` has entries mapping the
+  `boot`, `recovery`, `misc`, `super`, and `frp` aliases as eMMC devices.
+  `ro.bootmode` reported `normal` before the recovery reboot. The fstab mapping
+  alone does not establish how to enter recovery or how stock firmware can be
+  restored.
+- A user-authorized `adb reboot recovery` produced a serial message requesting
+  recovery and a new Boot0/U-Boot startup. The bounded capture ended during
+  boot, later serial listening was silent, and network ADB remained offline.
+  A user-provided [photo of the recovery menu](hardware/20261206_152541.jpg)
+  confirms it was visible, with `Reboot system now` highlighted. The header is
+  partly cropped and should not be treated as a complete firmware identifier.
+  Reported options include applying an update from ADB or SD card, wiping
+  data/cache, entering fastboot or rescue, and rebooting or powering off. The
+  highlighted item was not activated; no update, wipe, or flash was performed.
+  This confirms an entry path to the recovery menu, not a working stock restore
+  procedure; a matching update package and restore steps are still unknown.
 - Several peripheral and GPIO initialization warnings appear. They may reflect firmware/device-tree mismatches and do not by themselves prove that the corresponding hardware is absent or defective.
 
 ## External references

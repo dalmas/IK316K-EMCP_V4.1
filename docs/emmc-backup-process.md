@@ -30,11 +30,16 @@ The following were intentionally excluded:
 
 - `mmcblk0p17` (`UDISK`, mounted as `/data`), to avoid copying user data.
 - RPMB, which is a separate authenticated eMMC area.
-- The whole user-area device and its GPT/partition-table sectors.
+- The whole user-area device as one image.
 
-The current backup is therefore not a complete eMMC image. The GPT and a
-credible stock restore procedure still need to be established before Phase 1
-can be considered complete.
+GPT metadata was captured separately after the partition backup. It includes
+the protective MBR, primary GPT header and entries, secondary entries, and
+secondary header. Both headers and both entry arrays pass CRC checks, and the
+primary and secondary entry arrays match. These local metadata files are under
+`docs/hardware/backups/gpt/`; their ranges and hashes are recorded in
+`MANIFEST.txt` and `SHA256SUMS`. This is not a full eMMC image, and a credible
+stock restore procedure still needs to be established before Phase 1 can be
+considered complete.
 
 ## Prerequisites and safeguards
 
@@ -120,11 +125,17 @@ Run these commands from the project repository root.
      cd docs/hardware/backups
      sha256sum -c SHA256SUMS
    )
+   (
+     cd docs/hardware/backups/gpt
+     sha256sum -c SHA256SUMS
+   )
    ```
 
-   Both checks must succeed. The backup directory should contain 18 `.img`
-   files, `MANIFEST.csv`, and `SHA256SUMS`, with no `.partial` files. The
-   expected total image size for the recorded layout is 3,357,540,352 bytes.
+   All checks must succeed. The main backup directory should contain 18 `.img`
+   files, `MANIFEST.csv`, `SHA256SUMS`, and the `gpt/` subdirectory. That
+   subdirectory should contain three metadata-range files, `MANIFEST.txt`, and
+   `SHA256SUMS`. There should be no `.partial` files. The expected total size
+   of the 18 partition images is 3,357,540,352 bytes.
 
 7. Return ADB to non-root mode after verification:
 

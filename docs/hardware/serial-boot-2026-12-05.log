@@ -555,3 +555,54 @@ uid=0(root) gid=0(root) groups=0(root) context=u:r:toolbox:s0
 # ADB privilege cleanup — 2026-12-06
 # `adb unroot` restarted adbd as non-root. After reconnect, `adb shell id`
 # reported UID 2000 and `adb devices -l` reported the device as authorized.
+
+# Read-only recovery metadata and partition offsets — 2026-12-06
+# Root `adb shell` queries read sysfs properties and the Android fstab only.
+# No recovery reboot was requested. At the time of this query, no raw GPT
+# sectors had yet been read.
+# ro.bootmode: normal
+# ro.boot.bootreason: reboot
+# ro.bootloader: unknown
+# ro.build.type: userdebug
+# ro.debuggable: 1
+# /vendor/etc/fstab.sun50iw9p1 maps by-name boot, recovery, misc, super, and
+# frp to emmc entries. It also maps UDISK to /data. This confirms configuration
+# references, not an available recovery menu or a tested recovery/restore path.
+# Partition start offsets are 512-byte sectors:
+# mmcblk0p1 73728; p2 139264; p3 172032; p4 237568; p5 4431872;
+# p6 4464640; p7 4530176; p8 6352896; p9 6385664; p10 6418432;
+# p11 6451200; p12 6483968; p13 6516736; p14 6517760; p15 6549504;
+# p16 6582272; p17 6615040.
+# These offsets and the previously recorded sizes are contiguous from p1
+# through p17. They leave 73728 sectors before p1 and 33 sectors after p17
+# within the 15269888-sector user area. This note was made before the later
+# user-authorized GPT metadata capture.
+# Update after user-authorized GPT metadata capture:
+# Root ADB read sectors 0-6 for the primary GPT (including protective MBR),
+# sectors 15269855-15269859 for the secondary entry array, and sector 15269887
+# for the secondary header. Host stream lengths and SHA-256 values matched
+# device-side reads. Both GPT header CRCs and both entry-array CRCs are valid;
+# the primary and secondary entry arrays match. Header reports 17 entries of
+# 128 bytes, first usable LBA 73728 and last usable LBA 15269854.
+# Files and hash manifest remain local in ignored docs/hardware/backups/gpt/.
+# Disk/partition GUID values are intentionally not included in this public log.
+
+# User-authorized recovery-mode observation — 2026-12-06
+# Issued `adb reboot recovery` from the authorized non-root shell. Serial output
+# showed `reboot: Restarting system with command 'recovery'`, followed by a new
+# Boot0/U-Boot startup. The bounded serial capture ended during boot; a later
+# passive listen returned no additional bytes. The network ADB endpoint
+# remained `offline` after waiting. The user then reported the recovery menu
+# was visible and transcribed these options (the beginnings of some lines were
+# clipped in the message): reboot system now; boot to loader; enter fastboot;
+# apply update from ADB; apply update from SD card; wipe data/factory reset;
+# wipe cache partition; mount /system; view recovery logs; run graphics test;
+# run local test; enter rescue; power off. No menu item was selected and no
+# wipe, update, flash, or eMMC write was performed.
+
+# User-provided recovery screen photo — 2026-12-06
+# The photo saved as docs/hardware/20261206_152541.jpg shows the recovery menu
+# with "Reboot system now" highlighted. The partly cropped header visibly
+# includes titan_p1/titan-p1, OP1A.191105.004, and userdebug/test-keys; this is
+# not a complete build fingerprint. The highlight was not activated. No update,
+# wipe, or flash action is evidenced by the photo.
