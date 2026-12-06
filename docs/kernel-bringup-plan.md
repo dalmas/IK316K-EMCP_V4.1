@@ -1,7 +1,7 @@
 # Linux kernel bring-up plan
 
-**Status:** Phase 1 in progress; no Linux kernel has been built or tested on this
-board.
+**Status:** Phase 1 remains in progress. The UART RAM-boot path is validated
+with the stock kernel; no custom Linux kernel has been built or tested.
 **Target:** IK316Q-EMCP_V4.1.
 
 ## Goal
@@ -86,6 +86,13 @@ documented. If these cannot be established, stop before boot or storage changes.
 
 - Record the bootloader version and inspect boot variables using read-only
   commands.
+- Check whether U-Boot autoboot can be interrupted over UART. If an interactive
+  prompt is available, inspect `version`, `bdinfo`, and `help` for serial
+  transfer (`loady`/`loadx`) and kernel boot (`booti`/`bootm`) commands before
+  attempting any image transfer.
+- If supported, test loading a kernel, DTB, and minimal initramfs into verified
+  free RAM and booting them without saving environment variables or writing
+  eMMC. Keep the initramfs independent of eMMC to avoid incidental writes.
 - Determine the expected kernel, DTB/DTBO, initramfs, and boot-image formats.
 - Confirm whether the existing bootloader can load a test image from SD or USB
   without modifying eMMC.
@@ -98,6 +105,75 @@ documented. If these cannot be established, stop before boot or storage changes.
 **Complete when:** the image format, console device, boot arguments, architecture,
 and a non-eMMC test path are known. If external boot is unsupported or uncertain,
 do not experiment by changing bootloader or eMMC contents.
+
+**Progress:** The user reached the U-Boot prompt and ran read-only command
+checks. The console reports U-Boot 2018.05 and a zero-second autoboot countdown.
+`bdinfo` reports 1 GiB DRAM at `0x40000000` and a 115200-bps console.
+The command list includes `loady` (YMODEM), `loadx` (XMODEM), `loadb` (Kermit),
+`fatload`, and `bootm`; `booti` and `iminfo` are not available. The version
+output names an `arm-linux-gnueabi` toolchain, so the kernel image architecture
+and `bootm` compatibility must be established before choosing a test image.
+`bootcmd` is `run setargs_mmc boot_normal`; `bootargs`, `loadaddr`,
+`kernel_addr_r`, `fdt_addr_r`, and `ramdisk_addr_r` were initially undefined.
+The RAM-only test below used the stock kernel; no custom kernel has been built
+or booted.
+
+`boot_normal` reads the stock `boot` partition to `0x45000000` and invokes
+`bootm` at that address. The saved 32 MiB `boot.img` is Android boot-header
+version 2; it contains an AArch64 kernel (18,651,144 bytes), ramdisk (771,329
+bytes), and DTB (122,579 bytes), with header load addresses `0x40080000`,
+`0x43000000`, and `0x44000000`. The RAM-only test below also confirms that
+`bootm` accepts a repacked Android v2 image with a custom initramfs.
+
+The RAM-transfer test succeeded: U-Boot `loady 0x45000000` received the
+256-byte test payload, and `crc32 0x45000000 0x100` returned `8f76eb07`,
+matching the host checksum. The payload was not booted; no eMMC write or
+persistent environment change was made.
+
+Read-only `printenv setargs_mmc` shows that the script constructs `bootargs`
+from environment values including `console`, `mmc_root`, and `init`; it also
+includes device MAC-address variables. The script was not run, so no boot
+arguments were set or changed.
+
+The relevant read-only environment values are `console=ttyS0,115200`,
+`mmc_root=/dev/mmcblk0p4`, `init=/init`, `cma=64M`,
+`earlyprintk=sunxi-uart,0x05000000`, and `loglevel=4`. The live partition map
+identifies `mmcblk0p4` as `super`, so it must not be used as a mounted root in
+the eMMC-independent test.
+
+The stock ramdisk contains only an Android `init` binary and its fstab, not a
+generic shell. Its `init` is a statically linked 32-bit ARM Android executable,
+so the stock ramdisk is not suitable for a minimal no-eMMC test.
+
+The host-side test image is now prepared. Its standalone ARM EABI `/init`,
+documented in [ram-only-init.S](../scripts/ram-only-init.S), writes a serial
+marker and pauses without accessing storage. The Android v2 image reuses the
+saved stock kernel and DTB unchanged and contains only this initramfs. It is
+18,780,160 bytes (CRC32 `228FE8A9`, SHA-256
+`3606a4f0ed299f863767f6ddfeea3600f5fd540f60f460e2e030b003c62a0fac`).
+Re-unpacking confirmed the Android v2 header, safe command line, and unchanged
+kernel/DTB hashes. The subsequent RAM transfer and CRC check are recorded below.
+
+The 18,780,160-byte image was transferred to `0x45000000` using YMODEM.
+U-Boot reported size `0x011e9000`; `crc32 0x45000000 0x11e9000` returned
+`228fe8a9`, matching the host. The user set and verified volatile bootargs
+without a `root=` argument, then ran `bootm 0x45000000`. The stock Linux 4.9.170
+AArch64 kernel started and executed the custom `/init`, which printed
+`IK316 RAM init reached; no eMMC mounts performed.` and paused as designed.
+Kernel driver warnings appeared during device probing but did not prevent the
+test init from running. The initramfs contains no mount or block-device calls;
+no `saveenv` or eMMC write was performed.
+
+**Phase 2 complete:** U-Boot YMODEM transfer, Android v2 image parsing,
+AArch64 kernel handoff, serial console, boot arguments, and an eMMC-independent
+RAM test path have been verified. This validates the boot path, not an upstream
+or custom Linux kernel. The test init remains paused without a shell; power-cycle
+the box to return to the normal stock boot flow.
+
+**Next:** Continue with Phase 3 hardware research, especially DRAM, PMIC,
+regulators, and Wi-Fi identification, before selecting and building a custom
+kernel and board device tree. Phase 1 also remains open until a credible stock
+restore procedure is established.
 
 ### 3. Resolve board-specific hardware requirements
 

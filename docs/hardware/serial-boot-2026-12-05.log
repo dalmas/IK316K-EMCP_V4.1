@@ -644,3 +644,108 @@ uid=0(root) gid=0(root) groups=0(root) context=u:r:toolbox:s0
 # provenance claims have not been independently verified for this board or
 # archive. Observed `exdroid` / `titan-p1` labels do not prove manufacturer,
 # supply chain, or retail-model identity.
+
+# User-authorized U-Boot UART inspection — 2026-12-06
+# The user interrupted autoboot and reached the U-Boot command prompt. Banner:
+# U-Boot 2018.05 (Sep 06 2024 - 13:34:09 +0800), Allwinner Technology.
+# `bdinfo`: DRAM bank starts at 0x40000000, size 0x40000000 (1 GiB);
+# baudrate 115200; relocation address 0x7FEBF000; TLB address 0x7FFF0000;
+# stack starts at 0x7BE7B5A0. Autoboot countdown printed 0.
+# `help loady` and `help loadx` report YMODEM and XMODEM serial loaders.
+# `help bootm` is available and documents initrd/DTB arguments; `help booti`
+# returned "Unknown command". `version` reports arm-linux-gnueabi-gcc
+# (Linaro GCC 7.2-2017.11).
+# No image was transferred or booted. No environment changes or eMMC writes
+# were made. A safe payload format and RAM address remain to be established.
+
+# Read-only U-Boot command and environment checks — 2026-12-06
+# The `help` list includes loadb (Kermit), loadx (XMODEM), loady (YMODEM),
+# loads (S-Record), fatload, bootm, bootp, and tftpboot. `booti` and `iminfo`
+# are not present. The listed erase, fatwrite, saveenv, and flash-related
+# commands were not used.
+# `printenv bootcmd` returned `bootcmd=run setargs_mmc boot_normal`.
+# `bootargs`, `loadaddr`, `kernel_addr_r`, `fdt_addr_r`, and `ramdisk_addr_r`
+# were reported undefined. The referenced boot environment scripts have not
+# yet been inspected. No file was transferred and no persistent data changed.
+
+# U-Boot boot environment and stock boot-image inspection — 2026-12-06
+# Read-only `printenv` output:
+# bootcmd=run setargs_mmc boot_normal
+# boot_normal=sunxi_flash read 45000000 boot;bootm 45000000
+# setargs_mmc builds bootargs from existing environment values; the script was
+# displayed but not run. bootargs/loadaddr/kernel_addr_r/fdt_addr_r/ramdisk_addr_r
+# were not defined as standalone variables.
+# The local backed-up boot.img is Android boot-header v2, page size 2048,
+# kernel size 18651144 at 0x40080000, ramdisk size 771329 at 0x43000000,
+# DTB size 122579 at 0x44000000. The kernel header at payload offset 0x38 has
+# AArch64 Image magic "ARMd". The 33554432-byte partition is read to 0x45000000
+# and passed to bootm by the stock boot environment.
+# This verifies the stock Android boot image and RAM staging path only; no
+# serial file transfer or test kernel boot has yet occurred.
+
+# Host-side RAM-transfer preparation — 2026-12-06
+# Installed the Debian lrzsz package at the user's request; `sb` and `sx` are
+# available. Picocom must be started with --send-cmd "sb -vv" for YMODEM.
+# Prepared a 256-byte non-booting payload, ik316-ymodem-crc-test.bin, with
+# host CRC32 8F76EB07.
+
+# RAM-only YMODEM transfer verification — 2026-12-06
+# U-Boot `loady 0x45000000` received the 256-byte test payload successfully.
+# `crc32 0x45000000 0x100` returned 8f76eb07, matching the host CRC32.
+# The payload was not booted. No eMMC write or persistent environment change
+# was made.
+
+# Read-only U-Boot bootargs script inspection — 2026-12-06
+# `printenv setargs_mmc` returned a script that sets bootargs from
+# earlyprintk, initcall_debug, console, loglevel, mmc_root, init, partitions,
+# cma, snum, mac, wifi_mac, bt_mac, selinux, and specialstr environment values.
+# The script was displayed but not run; no environment values were changed.
+
+# Read-only U-Boot bootargs value inspection — 2026-12-06
+# console=ttyS0,115200
+# mmc_root=/dev/mmcblk0p4 (the documented live GPT names this partition super)
+# init=/init
+# cma=64M
+# earlyprintk=sunxi-uart,0x05000000
+# loglevel=4
+
+# Local stock boot-image inspection — 2026-12-06
+# `unpack_bootimg` confirmed the saved boot image is Android header v2 and
+# extracted the AArch64 kernel, gzip-compressed ramdisk, and DTB to session-local
+# scratch storage. The ramdisk cpio contains `init`, `fstab.sun50iw9p1`, and
+# minimal Android directories only; its `init` is a statically linked 32-bit
+# ARM EABI executable for Android 29. No extracted file was sent to the device.
+
+# RAM-only Android boot image preparation — 2026-12-06
+# Installed the host lld linker at the user's request. Built
+# scripts/ram-only-init.S as a static ARM EABI executable; it writes one serial
+# marker and then pauses. Its cpio.gz initramfs contains /init and a /dev/console
+# character device only.
+# Packaged it with the saved stock AArch64 kernel and DTB using mkbootimg,
+# Android header v2, page size 2048, and the original component load addresses.
+# Re-unpacking confirmed the header and command line:
+# console=ttyS0,115200 earlyprintk=sunxi-uart,0x05000000 loglevel=4 cma=64M init=/init
+# Kernel and DTB SHA-256 hashes match the saved stock components exactly.
+# Test image: 18780160 bytes; CRC32 228FE8A9; SHA-256
+# 3606a4f0ed299f863767f6ddfeea3600f5fd540f60f460e2e030b003c62a0fac.
+# At preparation time, the image was session-local and had not yet been
+# transferred or booted.
+
+# RAM-only Android boot image transfer — 2026-12-06
+# YMODEM `loady 0x45000000` transferred the 18780160-byte image.
+# U-Boot reported total size 0x011e9000; `crc32 0x45000000 0x11e9000`
+# returned 228fe8a9, matching the host CRC32.
+# This verified the image in RAM before boot. No eMMC write was made.
+
+# RAM-only boot test — 2026-12-06
+# The user set volatile bootargs to:
+# console=ttyS0,115200 earlyprintk=sunxi-uart,0x05000000 loglevel=4 cma=64M init=/init
+# `printenv bootargs` confirmed the value; no root= argument was present.
+# `bootm 0x45000000` started the stock Linux 4.9.170 AArch64 kernel.
+# Vendor driver warnings appeared during probing, including regulator, WLAN,
+# and MMC GPIO/configuration warnings. The custom initramfs then printed:
+# IK316 RAM init reached; no eMMC mounts performed.
+# The test /init only writes the marker to the serial console and pauses. It
+# contains no mount or block-device operations. No `saveenv` or eMMC write was
+# issued. The init remains paused; power-cycle to return to normal stock boot.
+# The kernel build host identifier from the raw output is intentionally omitted.
