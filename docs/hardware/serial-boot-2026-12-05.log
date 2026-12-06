@@ -490,3 +490,68 @@ console:/ $
 # `adb devices -l` listed a network transport as unauthorized.
 # The host has not been authorized; no ADB shell or file transfer occurred.
 # The private network address is intentionally omitted.
+
+# Authorized host ADB check — 2026-12-06
+# The host now lists the device as `device` (product:walley, model:TV_BOX,
+# device:titan-p1). The network address is intentionally omitted.
+# Read-only ADB shell checks:
+console:/ $ id
+uid=2000(shell) gid=2000(shell) groups=2000(shell),1004(input),1007(log),1011(adb),1015(sdcard_rw),1028(sdcard_r),3001(net_bt_admin),3002(net_bt),3003(inet),3006(net_bw_stats),3009(readproc),3011(uhid) context=u:r:shell:s0
+console:/ $ ls -l /dev/block/mmcblk0p1 /dev/block/mmcblk0p2 /dev/block/mmcblk0p3 /dev/block/mmcblk0p4 /dev/block/mmcblk0p6 /dev/block/mmcblk0p8 /dev/block/mmcblk0boot0 /dev/block/mmcblk0boot1 /dev/block/mmcblk0rpmb
+brw------- 1 root root 179,  16 1969-12-31 21:00 /dev/block/mmcblk0boot0
+brw------- 1 root root 179,  32 1969-12-31 21:00 /dev/block/mmcblk0boot1
+brw------- 1 root root 179,   1 1969-12-31 21:00 /dev/block/mmcblk0p1
+brw------- 1 root root 179,   2 1969-12-31 21:00 /dev/block/mmcblk0p2
+brw------- 1 root root 179,   3 1969-12-31 21:00 /dev/block/mmcblk0p3
+brw------- 1 root root 179,   4 1969-12-31 21:00 /dev/block/mmcblk0p4
+brw------- 1 root root 179,   6 1969-12-31 21:00 /dev/block/mmcblk0p6
+brw------- 1 root root 179,   8 1969-12-31 21:00 /dev/block/mmcblk0rpmb
+# ADB is authorized but runs as UID 2000; these root-owned block nodes are
+# mode 0600. No block-device reads, backups, or writes were attempted.
+
+# Read-only Android debug/root availability check — 2026-12-06
+console:/ $ command -v su
+/system/xbin/su
+console:/ $ getprop ro.debuggable
+1
+console:/ $ getprop service.adb.root
+# No value was returned.
+# The properties alone did not establish that `su` grants root; this was later
+# verified by the separately recorded, user-authorized identity check below.
+
+# User-authorized root identity check — 2026-12-06
+$ adb shell su -c id
+uid=0(root) gid=0(root) groups=0(root) context=u:r:toolbox:s0
+# Root execution is available.
+
+# Aborted read-only backup stream validation — 2026-12-06
+# The user authorized a host-local backup of all named partitions except
+# mmcblk0p17 (UDISK), plus mmcblk0boot0 and mmcblk0boot1. The backup directory
+# docs/hardware/backups/ is Git-ignored.
+# A first bootloader-partition transfer was short (33,554,403 of 33,554,432
+# expected bytes); its incomplete host file was deleted.
+# A subsequent device-side `dd | wc -c` returned the expected 33,554,432 bytes,
+# but `adb exec-out` returned 33,563,624 bytes. The SHA-256 of the expected-size
+# host prefix did not match the device-side SHA-256. Thus the raw stream is
+# untrusted; no backup image was retained. Diagnostic reads were limited to
+# mmcblk0p1. No eMMC writes were performed.
+
+# User-authorized root-adbd test — 2026-12-06
+# `adb root` reported that adbd was restarting, then timed out waiting for the
+# device. The device reappeared as `unauthorized`; no subsequent ADB shell
+# command succeeded at that time.
+
+# Authorized root ADB backup — 2026-12-06
+# After the host was reauthorized, `adb shell id` reported UID 0. Direct
+# `adb exec-out dd` streaming then passed exact-size and device-side SHA-256
+# checks. Backed up mmcblk0p1-p16 and mmcblk0boot0/boot1; mmcblk0p17 (UDISK,
+# mounted as /data) was intentionally excluded. RPMB and the whole-disk GPT
+# were not included. Total image data: 3,357,540,352 bytes across 18 images.
+# Images and MANIFEST.csv / SHA256SUMS are local under
+# docs/hardware/backups/ and Git-ignored. Every image matched its expected
+# byte size and device-side SHA-256; a subsequent `sha256sum -c` passed all 18.
+# No eMMC writes were performed.
+
+# ADB privilege cleanup — 2026-12-06
+# `adb unroot` restarted adbd as non-root. After reconnect, `adb shell id`
+# reported UID 2000 and `adb devices -l` reported the device as authorized.

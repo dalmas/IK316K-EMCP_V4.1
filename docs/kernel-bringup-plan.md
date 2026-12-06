@@ -42,15 +42,19 @@ sanitized logs, photos, and external references.
 - Do not write to internal eMMC as part of this phase.
 
 **Progress:** A read-only inventory now records the eMMC user-area capacity,
-partition aliases, and all 17 named partition sizes. Verified backups,
-checksums, and a recovery procedure are still missing. The Android shell is
-unprivileged (UID 2000). The initial by-name listing showed symlinks; direct
-checks show the checked eMMC block nodes are mode `0600 root:root`, so this
-shell cannot read them. `/data` and
-`/Reserve0` are on internal eMMC, while `/mnt` is temporary `tmpfs`; no
-independent backup destination was shown. A host ADB network transport is
-present but unauthorized, so it has not provided shell access or file transfer.
-No eMMC writes or backup attempts have been made.
+partition aliases, and all 17 named partition sizes. Root ADB was used for a
+read-only backup of `mmcblk0p1` through `mmcblk0p16` and `mmcblk0boot0`/`boot1`.
+The 18 images total 3,357,540,352 bytes; every image's size and device-side
+SHA-256 matched, and `sha256sum -c` passed. `mmcblk0p17` (`UDISK`, mounted as
+`/data`), RPMB, and the whole-disk GPT were excluded. The images and manifests
+remain local under the Git-ignored `docs/hardware/backups/` directory. The
+reproducible steps and utility are documented in the
+[stock eMMC backup process](emmc-backup-process.md) and
+[backup script](../scripts/backup_emmc.py).
+
+ADB was returned to non-root mode after the backup. No eMMC writes were
+performed. A credible stock restore procedure and complete partition-table
+backup remain unverified, so Phase 1 is still in progress.
 
 **Complete when:** backups, checksums, and a credible recovery procedure are
 documented. If these cannot be established, stop before boot or storage changes.
