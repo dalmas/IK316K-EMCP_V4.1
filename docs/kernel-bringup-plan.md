@@ -68,8 +68,9 @@ confirms a way to enter the recovery menu, but not a stock restore procedure.
 A candidate Allwinner firmware archive is described in the
 [hardware notes](hardware-identification.md#candidate-stock-firmware-archive).
 Its README claims the exact board/CPU/Wi-Fi combination, but its internal
-partition layout differs from the live GPT, its download-page/package identity
-is unresolved, and no safe flashing procedure has been verified. It is not a
+partition layout differs from the live GPT. The linked MediaFire page matches
+the archive filename and size but publishes no checksum or authenticity
+evidence, and no safe flashing procedure has been verified. It is not a
 standard recovery OTA package.
 
 ADB was returned to non-root mode after the backup. No eMMC writes were

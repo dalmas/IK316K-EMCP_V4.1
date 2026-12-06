@@ -93,9 +93,13 @@ include partition contents or RPMB.
 
 The user provided a local copy at
 `docs/hardware/roms/IK316Q-EMCP-V4.1-CPU-IK316-H-TRB.7z` and identified the
-[EletrônicaBR firmware listing](https://eletronicabr.com/files/file/49473-firmware-ik316q-emcp-v41-rev-41/)
-as its source. The firmware binary is kept local and is not included in this
-repository.
+[MediaFire file page](https://www.mediafire.com/download/99m58bxysn0t7ce) as its
+download origin. The page lists the same archive filename and a size of
+445.07 MB, matching the local 466,690,047-byte file; it reports an upload date
+of 2023-05-17. The page does not publish a cryptographic checksum, so this
+metadata match does not establish authenticity. The firmware binary is kept
+local and is not included in this repository.
+
 The archive is 466,690,047 bytes, and its SHA-256 is
 `151853fbaea23ec573639da3950842d944c55e94354b6ed2871c37996aaa1dc8`.
 `7z t` passed for all three archive members. The embedded
@@ -120,14 +124,28 @@ after its GPT header's declared last usable LBA. Do not write this as a raw
 whole-disk image. The `IMAGEWTY` container is not a standard Android recovery
 OTA ZIP, so compatibility with recovery's ADB/SD update options is unverified.
 
-The listing currently describes a different download,
+The separate [EletrônicaBR listing](https://eletronicabr.com/files/file/49473-firmware-ik316q-emcp-v41-rev-41/)
+is paywalled and currently describes a different download,
 `IK316Q-EMCP-V4.1-CPU-IK316-H-ATV_MagnumSom.zip` (580.47 MB), rather than the
-local `.7z`; the relationship between that listing and this exact archive has
-not been independently confirmed. The page also gives a USB-flashing instruction
-to disconnect the cable before completion. That instruction is untested and
-must not be treated as a verified procedure; interrupting a firmware write can
-leave the device unbootable. No image has been flashed, and no restore
-procedure has been established.
+local `.7z`. Its page also gives a USB-flashing instruction to disconnect the
+cable before completion. That instruction is untested and is not verified for
+the MediaFire archive; interrupting a firmware write can leave the device
+unbootable. No image has been flashed, and no restore procedure has been
+established.
+
+### Firmware sourcing context
+
+The user reports that no official public firmware/support portal is available
+for this board and describes it as a white-label OEM design that may be used in
+TV boxes such as the MXQ Pro 4K 5G. The user also reports that online ROMs
+typically come from technician dumps or factory production images shared with
+distributors and later reposted on technical forums. This project's research
+has not independently established the manufacturer, supply chain, use in other
+retail models, or origin of this particular archive. The observed `exdroid` and
+`titan-p1` firmware labels do not identify the manufacturer or prove a retail
+model match. Treat community ROMs as unverified third-party firmware unless
+their exact board compatibility, provenance, and recovery method can be
+established.
 
 ## External references
 

@@ -626,3 +626,21 @@ uid=0(root) gid=0(root) groups=0(root) context=u:r:toolbox:s0
 # gives an unverified USB procedure involving disconnecting before completion.
 # The exact source-to-archive relationship and any safe flashing method remain
 # unverified. No image was flashed and no eMMC was written.
+
+# Source attribution clarification — 2026-12-06
+# The user clarified that the MediaFire file page is the download origin:
+# https://www.mediafire.com/download/99m58bxysn0t7ce
+# The page lists the exact local archive filename, size 445.07 MB (the local
+# file is 466690047 bytes), and upload date 2023-05-17. It provides no
+# cryptographic hash, so provenance/authenticity is not independently verified.
+# The EletrônicaBR page is a separate paywalled listing for a different ZIP;
+# its USB instructions are not verified for the MediaFire archive.
+
+# User-provided firmware ecosystem context — 2026-12-06
+# The user reports that no official public support/firmware portal exists for
+# this board, describes it as a white-label OEM product possibly used in boxes
+# such as the MXQ Pro 4K 5G, and says online ROMs are usually technician dumps
+# or factory images shared through distributors/forums. These market and
+# provenance claims have not been independently verified for this board or
+# archive. Observed `exdroid` / `titan-p1` labels do not prove manufacturer,
+# supply chain, or retail-model identity.
