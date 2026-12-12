@@ -233,6 +233,11 @@ desktop on the TV; the published
 [cropped photo](hardware/20261208_armbian-desktop.png) excludes the room and
 redacts the desktop account name.
 
+Related community reference: the Armbian forum topic
+[“Armbian for MXQ-Pro 5g 4k H313”](https://forum.armbian.com/topic/57447-armbian-for-mxq-pro-5g-4k-h313/).
+The H313 wording in the topic title is not independent confirmation of this
+board's SoC.
+
 The desktop's X server initially failed with `AddScreen/ScreenInit failed`.
 According to the user's supplied conversation transcript, the problem was
 resolved by configuring Xorg to use the `modesetting` driver with
