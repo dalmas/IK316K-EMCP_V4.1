@@ -228,7 +228,10 @@ to a microSD card using Armbian Imager 2.5.1
 The user reports the box booted from the card. The image is an unofficial
 X96q-targeted build; this report does not independently confirm the SoC/DRAM
 target, or whether the running system accessed eMMC. No image checksum or
-serial boot log has been recorded.
+serial boot log has been recorded. A user-provided photo shows the Armbian
+desktop on the TV; the published
+[cropped photo](hardware/20261208_armbian-desktop.png) excludes the room and
+redacts the desktop account name.
 
 The desktop's X server initially failed with `AddScreen/ScreenInit failed`.
 According to the user's supplied conversation transcript, the problem was
