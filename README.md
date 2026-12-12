@@ -5,9 +5,11 @@ This project explores installing and running a Linux system on the IK316Q-EMCP_V
 ## Project status
 
 Initial hardware identification and a read-only stock eMMC backup are
-documented. The backup images remain local and are intentionally excluded from
-Git. A verified stock restore procedure and Linux boot have not been
-established; no Linux installation has been attempted.
+documented. A RAM-only UART test reached a minimal initramfs using the factory
+kernel, and the user reports booting an unofficial Armbian image from SD. The
+backup images remain local and are intentionally excluded from Git. A verified
+stock restore procedure and a custom-kernel boot have not been established;
+Linux has not been installed to internal eMMC.
 
 ## Documentation
 

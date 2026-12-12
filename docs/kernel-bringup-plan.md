@@ -167,8 +167,9 @@ no `saveenv` or eMMC write was performed.
 **Phase 2 complete:** U-Boot YMODEM transfer, Android v2 image parsing,
 AArch64 kernel handoff, serial console, boot arguments, and an eMMC-independent
 RAM test path have been verified. This validates the boot path, not an upstream
-or custom Linux kernel. The test init remains paused without a shell; power-cycle
-the box to return to the normal stock boot flow.
+or custom Linux kernel. Separately, the user reports booting Armbian from an SD
+card using the procedure and image recorded in Phase 5. The RAM test init was
+designed to pause without a shell; power-cycling exits that test.
 
 **Next:** Continue with Phase 3 hardware research, especially DRAM, PMIC,
 regulators, and Wi-Fi identification, before selecting and building a custom
@@ -208,14 +209,40 @@ bootloader's documented expectations.
 ### 5. Perform the first hardware boot
 
 - Keep the factory bootloader and DRAM initialization unchanged.
-- Boot from removable media only if Phase 2 confirms that path. Otherwise stop
-  and document the limitation rather than trying unverified flash procedures.
+- The user reports a successful SD-card boot using the unofficial X96q image
+  listed below. No evidence currently shows that this wrote to or left eMMC
+  unchanged; do not describe the SD boot as eMMC-independent until mount and
+  write behavior have been checked.
 - Use the serial console to capture the complete boot. Start with an initramfs
   or a read-only external root filesystem; do not write to internal eMMC.
 - Check CPU count, memory map, console stability, and kernel error output.
 
 **Complete when:** the kernel reaches a repeatable initramfs or shell on serial,
 reports plausible CPU and memory values, and internal eMMC remains unchanged.
+
+**User-reported SD boot — 2026-12-12:** The user wrote
+`Armbian-unofficial_24.11.0-trunk_X96q_bookworm_current_6.6.44_mate_desktop.img.xz`
+from the [sicXnull armbian-build v24.8.0-trunk.425 release](https://github.com/sicXnull/armbian-build/releases/tag/v24.8.0-trunk.425)
+to a microSD card using Armbian Imager 2.5.1
+([Armbian Imager documentation](https://docs.armbian.com/getting-started/)).
+The user reports the box booted from the card. The image is an unofficial
+X96q-targeted build; this report does not independently confirm the SoC/DRAM
+target, or whether the running system accessed eMMC. No image checksum or
+serial boot log has been recorded.
+
+The desktop's X server initially failed with `AddScreen/ScreenInit failed`.
+According to the user's supplied conversation transcript, the problem was
+resolved by configuring Xorg to use the `modesetting` driver with
+`AccelMethod` set to `none`, preferring HDMI mode `1920x1080`, and listing
+`1920x1080` and `1280x720` as screen modes. This is a user-reported fix; the
+exact resulting configuration file and Xorg log have not been captured.
+
+**Follow-up evidence needed:** save the full SD-boot serial log, record
+`uname -a`, `/etc/armbian-release`, and `/proc/device-tree/model` plus
+`compatible`, and inspect `findmnt`/`lsblk` to establish which device provides
+the root filesystem and whether any eMMC partitions are mounted. Record the
+image SHA-256 if the compressed image is still available. Avoid flashing or
+otherwise writing to eMMC.
 
 ### 6. Enable and test hardware incrementally
 
